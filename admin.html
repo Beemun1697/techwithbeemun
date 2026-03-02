@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Tech With Bee Mun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== ADMIN DASHBOARD CUSTOM STYLES ===== */
+        
+        /* Container for admin page */
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            margin-top: 70px;
+        }
+
+        /* Admin header styling */
+        .admin-header {
+            background: linear-gradient(135deg, #0066cc, #0052a3);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        /* Grid layout for dashboard sections */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Stats cards */
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        body.dark-mode .stat-card {
+            background: #1a1a2e;
+        }
+
+        .stat-card h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        /* Tab navigation */
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        body.dark-mode .admin-tabs {
+            border-bottom-color: #333;
+        }
+
+        .tab-button {
+            background: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .tab-button {
+            background: transparent;
+            color: white;
+        }
+
+        .tab-button.active {
+            border-bottom-color: #0066cc;
+            color: #0066cc;
+        }
+
+        /* Tab content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Table styling */
+        .data-table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .data-table {
+            background: #1a1a2e;
+        }
+
+        .data-table thead {
+            background: #f5f5f5;
+        }
+
+        body.dark-mode .data-table thead {
+            background: #0f1419;
+        }
+
+        .data-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #0066cc;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        body.dark-mode .data-table td {
+            border-bottom-color: #333;
+        }
+
+        .data-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        body.dark-mode .data-table tr:hover {
+            background: #252847;
+        }
+
+        /* Action buttons */
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #ff5252;
+        }
+
+        .export-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .export-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Tech With Bee Mun</span>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="admin.html" class="nav-link">Admin</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <div>
+                <h1>📊 Admin Dashboard</h1>
+                <p>Manage your platform data and messages</p>
+            </div>
+            <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>📧 Messages</h3>
+                <div class="number" id="messageCount">0</div>
+                <p>New contact messages</p>
+            </div>
+            <div class="stat-card">
+                <h3>📬 Subscribers</h3>
+                <div class="number" id="subscriberCount">0</div>
+                <p>Newsletter subscribers</p>
+            </div>
+            <div class="stat-card">
+                <h3>⭐ Testimonials</h3>
+                <div class="number" id="testimonialCount">0</div>
+                <p>Course reviews received</p>
+            </div>
+            <div class="stat-card">
+                <h3>🏆 Courses Completed</h3>
+                <div class="number" id="completionCount">0</div>
+                <p>Total completions tracked</p>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="admin-tabs">
+            <button class="tab-button active" onclick="showTab('messages')">
+                <i class="fas fa-envelope"></i> Messages
+            </button>
+            <button class="tab-button" onclick="showTab('subscribers')">
+                <i class="fas fa-users"></i> Subscribers
+            </button>
+            <button class="tab-button" onclick="showTab('testimonials')">
+                <i class="fas fa-star"></i> Testimonials
+            </button>
+            <button class="tab-button" onclick="showTab('analytics')">
+                <i class="fas fa-chart-bar"></i> Analytics
+            </button>
+        </div>
+
+        <!-- TAB 1: MESSAGES -->
+        <div id="messages" class="tab-content active">
+            <h2>📧 Contact Messages</h2>
+            <button class="export-btn" onclick="exportData('messages')">
+                <i class="fas fa-download"></i> Export as CSV
+            </button>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="messagesTable">
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No messages yet</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TAB 2: SUBSCRIBERS -->
+        <div id="subscribers" class="tab-content">
+            <h2>📬 Newsletter Subscribers</h2>
+            <button class="export-btn" onclick="exportData('subscribers')">
+                <i class="fas fa-download"></i> Export as CSV
+            </button>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Subscribed Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="subscribersTable">
+                    <tr>
+                        <td colspan="3" class="empty-state">
+                            <i class="fas fa-bell"></i>
+                            <p>No subscribers yet</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TAB 3: TESTIMONIALS -->
+        <div id="testimonials" class="tab-content">
+            <h2>⭐ Course Testimonials</h2>
+            <button class="export-btn" onclick="exportData('testimonials')">
+                <i class="fas fa-download"></i> Export as CSV
+            </button>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Rating</th>
+                        <th>Review</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="testimonialsTable">
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <i class="fas fa-comment"></i>
+                            <p>No testimonials yet</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TAB 4: ANALYTICS -->
+        <div id="analytics" class="tab-content">
+            <h2>📊 Course Analytics</h2>
+            <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                <h3>Course Completion Stats</h3>
+                <div id="analyticsContent" style="padding: 20px;">
+                    <p style="text-align: center; color: #999;">Loading analytics...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Tech With Bee Mun. All rights reserved. | Admin Dashboard</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // ====== ADMIN DASHBOARD FUNCTIONS ======
+
+        /**
+         * Initialize admin dashboard
+         * Loads all data when page loads
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDarkMode(); // Load dark mode preference
+            loadAdminData(); // Load all messages, subscribers, testimonials
+        });
+
+        /**
+         * Load all admin data from localStorage
+         * This function runs when the page loads
+         */
+        function loadAdminData() {
+            // Check if user is logged in (has admin password)
+            if (!checkAdminAuth()) {
+                promptAdminPassword();
+                return;
+            }
+
+            loadMessages();
+            loadSubscribers();
+            loadTestimonials();
+            loadAnalytics();
+            updateStats();
+        }
+
+        /**
+         * Check if admin is authenticated
+         * Returns true if sessionStorage has admin auth token
+         */
+        function checkAdminAuth() {
+            return sessionStorage.getItem('adminAuth') === 'true';
+        }
+
+        /**
+         * Prompt for admin password
+         * Default password is: "admin123"
+         * You can change this password in the code below
+         */
+        function promptAdminPassword() {
+            const password = prompt('Enter admin password:');
+            const correctPassword = 'admin123'; // ===== CHANGE THIS PASSWORD =====
+            
+            if (password === correctPassword) {
+                sessionStorage.setItem('adminAuth', 'true');
+                loadAdminData();
+            } else {
+                alert('Incorrect password. Redirecting to home...');
+                window.location.href = 'index.html';
+            }
+        }
+
+        /**
+         * Load and display all contact messages
+         * Retrieves from localStorage and populates the table
+         */
+        function loadMessages() {
+            const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+            const tbody = document.getElementById('messagesTable');
+
+            if (submissions.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No messages yet</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = submissions.map((msg, index) => `
+                <tr>
+                    <td><strong>${escapeHtml(msg.name)}</strong></td>
+                    <td><a href="mailto:${escapeHtml(msg.email)}">${escapeHtml(msg.email)}</a></td>
+                    <td>${escapeHtml(msg.message.substring(0, 50))}...</td>
+                    <td>${msg.timestamp}</td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteMessage(${index})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /**
+         * Load and display all newsletter subscribers
+         */
+        function loadSubscribers() {
+            const subscribers = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
+            const tbody = document.getElementById('subscribersTable');
+
+            if (subscribers.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="empty-state">
+                            <i class="fas fa-bell"></i>
+                            <p>No subscribers yet</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = subscribers.map((email, index) => `
+                <tr>
+                    <td><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td>
+                    <td>Recent subscription</td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteSubscriber(${index})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /**
+         * Load and display all testimonials
+         */
+        function loadTestimonials() {
+            const testimonials = JSON.parse(localStorage.getItem('courseTestimonials') || '[]');
+            const tbody = document.getElementById('testimonialsTable');
+
+            if (testimonials.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <i class="fas fa-comment"></i>
+                            <p>No testimonials yet</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = testimonials.map((test, index) => `
+                <tr>
+                    <td><strong>${escapeHtml(test.name)}</strong></td>
+                    <td>${escapeHtml(test.course)}</td>
+                    <td>${'⭐'.repeat(test.rating)}</td>
+                    <td>${escapeHtml(test.review.substring(0, 50))}...</td>
+                    <td>${test.timestamp}</td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteTestimonial(${index})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /**
+         * Load and display analytics
+         * Shows course completion statistics
+         */
+        function loadAnalytics() {
+            const analyticsContent = document.getElementById('analyticsContent');
+            const courses = ['router', 'networking', 'webdesign', 'canva', 'troubleshooting'];
+            const courseNames = {
+                'router': 'How to Install a Router',
+                'networking': 'Basic Networking Setup',
+                'webdesign': 'Website Design Tutorials',
+                'canva': 'Canva Tutorials',
+                'troubleshooting': 'Internet Troubleshooting'
+            };
+
+            let analyticsHTML = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">';
+
+            courses.forEach(course => {
+                const isCompleted = localStorage.getItem(`course-${course}`) === 'completed' ? 'Completed ✓' : 'Not Started';
+                const statusColor = isCompleted.includes('✓') ? '#4caf50' : '#ff9800';
+                
+                analyticsHTML += `
+                    <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; border-left: 5px solid ${statusColor};">
+                        <h4>${courseNames[course]}</h4>
+                        <p style="color: ${statusColor}; font-weight: bold;">${isCompleted}</p>
+                    </div>
+                `;
+            });
+
+            analyticsHTML += '</div>';
+            analyticsContent.innerHTML = analyticsHTML;
+        }
+
+        /**
+         * Update statistics cards at the top
+         */
+        function updateStats() {
+            document.getElementById('messageCount').textContent = 
+                JSON.parse(localStorage.getItem('contactSubmissions') || '[]').length;
+            
+            document.getElementById('subscriberCount').textContent = 
+                JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]').length;
+            
+            document.getElementById('testimonialCount').textContent = 
+                JSON.parse(localStorage.getItem('courseTestimonials') || '[]').length;
+
+            // Count completed courses
+            const courses = ['router', 'networking', 'webdesign', 'canva', 'troubleshooting'];
+            let completed = 0;
+            courses.forEach(course => {
+                if (localStorage.getItem(`course-${course}`) === 'completed') {
+                    completed++;
+                }
+            });
+            document.getElementById('completionCount').textContent = completed;
+        }
+
+        /**
+         * Delete a specific message
+         * @param {number} index - Index of message to delete
+         */
+        function deleteMessage(index) {
+            if (confirm('Are you sure you want to delete this message?')) {
+                const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+                submissions.splice(index, 1);
+                localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
+                loadMessages();
+                updateStats();
+            }
+        }
+
+        /**
+         * Delete a specific subscriber
+         */
+        function deleteSubscriber(index) {
+            if (confirm('Remove this subscriber?')) {
+                const subscribers = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
+                subscribers.splice(index, 1);
+                localStorage.setItem('newsletterSubscribers', JSON.stringify(subscribers));
+                loadSubscribers();
+                updateStats();
+            }
+        }
+
+        /**
+         * Delete a specific testimonial
+         */
+        function deleteTestimonial(index) {
+            if (confirm('Delete this testimonial?')) {
+                const testimonials = JSON.parse(localStorage.getItem('courseTestimonials') || '[]');
+                testimonials.splice(index, 1);
+                localStorage.setItem('courseTestimonials', JSON.stringify(testimonials));
+                loadTestimonials();
+                updateStats();
+            }
+        }
+
+        /**
+         * Show/hide tab content
+         * @param {string} tabName - Name of tab to show
+         */
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.closest('.tab-button').classList.add('active');
+        }
+
+        /**
+         * Export data as CSV file
+         * @param {string} dataType - Type of data to export (messages, subscribers, testimonials)
+         */
+        function exportData(dataType) {
+            let data = [];
+            let headers = [];
+            let filename = '';
+
+            if (dataType === 'messages') {
+                const submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+                data = submissions;
+                headers = ['Name', 'Email', 'Message', 'Date'];
+                filename = 'contact-messages.csv';
+            } else if (dataType === 'subscribers') {
+                const subscribers = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
+                data = subscribers.map(email => ({ email }));
+                headers = ['Email'];
+                filename = 'newsletter-subscribers.csv';
+            } else if (dataType === 'testimonials') {
+                const testimonials = JSON.parse(localStorage.getItem('courseTestimonials') || '[]');
+                data = testimonials;
+                headers = ['Name', 'Course', 'Rating', 'Review', 'Date'];
+                filename = 'testimonials.csv';
+            }
+
+            // Create CSV content
+            let csv = headers.join(',') + '\n';
+            data.forEach(row => {
+                const values = headers.map(header => {
+                    let value = row[header.toLowerCase().replace(' ', '')] || '';
+                    // Escape quotes in CSV
+                    value = String(value).replace(/"/g, '""');
+                    return `"${value}"`;
+                }).join(',');
+                csv += values + '\n';
+            });
+
+            // Download CSV
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            link.download = filename;
+            link.click();
+        }
+
+        /**
+         * Escape HTML special characters (security)
+         */
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        /**
+         * Logout admin
+         */
+        function logoutAdmin() {
+            sessionStorage.removeItem('adminAuth');
+            alert('You have been logged out.');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

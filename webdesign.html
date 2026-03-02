@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Design Tutorials - Tech With Bee Mun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Tech With Bee Mun</span>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#courses" class="nav-link">Courses</a></li>
+                <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Course Header -->
+    <section class="course-header">
+        <div class="container">
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Courses</a>
+            <h1><i class="fas fa-laptop"></i> Website Design Tutorials</h1>
+            <p>Master HTML, CSS, and build your first responsive website from scratch</p>
+        </div>
+    </section>
+
+    <div class="container course-container">
+        <!-- Main Content -->
+        <div class="course-main">
+            <!-- Introduction -->
+            <section class="course-intro">
+                <h2>Course Introduction</h2>
+                <p>Web design is one of the most in-demand skills in technology. This course will teach you the fundamentals of HTML and CSS, the building blocks of the web.</p>
+                <p>By the end of this course, you'll be able to create your own responsive website, understand how websites work, and be ready to take more advanced web development courses.</p>
+            </section>
+
+            <!-- Lessons Accordion -->
+            <section class="course-lessons">
+                <h2>Course Lessons</h2>
+                
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-button">
+                            <span><i class="fas fa-code"></i> Lesson 1: Introduction to HTML</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="lesson-content">
+                                <h4>Lesson 1: Introduction to HTML</h4>
+                                <div class="lesson-video">
+                                    <div class="video-placeholder">
+                                        <i class="fas fa-play"></i>
+                                        <p>Video Player</p>
+                                        <small>YouTube embed placeholder</small>
+                                    </div>
+                                </div>
+                                <div class="lesson-text">
+                                    <h5>Key Points:</h5>
+                                    <ul>
+                                        <li>HTML stands for HyperText Markup Language</li>
+                                        <li>HTML provides the structure and content of web pages</li>
+                                        <li>HTML uses tags like &lt;h1&gt;, &lt;p&gt;, &lt;div&gt;, etc.</li>
+                                        <li>Every HTML page starts with &lt;!DOCTYPE html&gt;</li>
+                                        <li>Basic HTML structure: &lt;html&gt;, &lt;head&gt;, &lt;body&gt;</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-button">
+                            <span><i class="fas fa-paint-brush"></i> Lesson 2: Introduction to CSS</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="lesson-content">
+                                <h4>Lesson 2: Introduction to CSS</h4>
+                                <div class="lesson-video">
+                                    <div class="video-placeholder">
+                                        <i class="fas fa-play"></i>
+                                        <p>Video Player</p>
+                                        <small>YouTube embed placeholder</small>
+                                    </div>
+                                </div>
+                                <div class="lesson-text">
+                                    <h5>Key Points:</h5>
+                                    <ul>
+                                        <li>CSS stands for Cascading Style Sheets</li>
+                                        <li>CSS controls the look and feel of web pages (colors, fonts, layout)</li>
+                                        <li>Three ways to apply CSS: inline, internal, external</li>
+                                        <li>Selectors: element, class, ID</li>
+                                        <li>Properties: color, background, margin, padding, etc.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-button">
+                            <span><i class="fas fa-file-code"></i> Lesson 3: Building Your First Webpage</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="lesson-content">
+                                <h4>Lesson 3: Building Your First Webpage</h4>
+                                <div class="lesson-video">
+                                    <div class="video-placeholder">
+                                        <i class="fas fa-play"></i>
+                                        <p>Video Player</p>
+                                        <small>YouTube embed placeholder</small>
+                                    </div>
+                                </div>
+                                <div class="lesson-text">
+                                    <h5>Key Points:</h5>
+                                    <ul>
+                                        <li>Set up a text editor (VSCode recommended)</li>
+                                        <li>Create your first HTML file: index.html</li>
+                                        <li>Add content: headings, paragraphs, links, images</li>
+                                        <li>Style with CSS: colors, fonts, spacing</li>
+                                        <li>Open in browser to see your work</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-button">
+                            <span><i class="fas fa-globe"></i> Lesson 4: Hosting Your Website for Free</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="lesson-content">
+                                <h4>Lesson 4: Hosting Your Website for Free</h4>
+                                <div class="lesson-video">
+                                    <div class="video-placeholder">
+                                        <i class="fas fa-play"></i>
+                                        <p>Video Player</p>
+                                        <small>YouTube embed placeholder</small>
+                                    </div>
+                                </div>
+                                <div class="lesson-text">
+                                    <h5>Key Points:</h5>
+                                    <ul>
+                                        <li>Free hosting options: Netlify, Vercel, GitHub Pages</li>
+                                        <li>Steps to deploy: Push code to GitHub, connect to hosting platform</li>
+                                        <li>Get your own domain name (or use free subdomain)</li>
+                                        <li>Your website is now live on the internet!</li>
+                                        <li>You can visit it from any device, anywhere</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-button">
+                            <span><i class="fas fa-mobile-alt"></i> Lesson 5: Responsive Design Basics</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="lesson-content">
+                                <h4>Lesson 5: Responsive Design Basics</h4>
+                                <div class="lesson-video">
+                                    <div class="video-placeholder">
+                                        <i class="fas fa-play"></i>
+                                        <p>Video Player</p>
+                                        <small>YouTube embed placeholder</small>
+                                    </div>
+                                </div>
+                                <div class="lesson-text">
+                                    <h5>Key Points:</h5>
+                                    <ul>
+                                        <li>Responsive design means your site works on all screen sizes</li>
+                                        <li>Mobile-first approach: Design for phones first, then tablets and desktop</li>
+                                        <li>Media queries: Use @media to apply different styles for different sizes</li>
+                                        <li>Flexbox and Grid: Modern CSS for layouts</li>
+                                        <li>Always test your site on phones and tablets</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Download Resources -->
+            <section class="course-resources">
+                <h2>Download Course Materials</h2>
+                <button class="download-btn" onclick="downloadNotes('webdesign')">
+                    <i class="fas fa-download"></i> Download Web Design Tutorials (PDF)
+                </button>
+                <p class="small-text">HTML and CSS reference guide with code examples</p>
+            </section>
+
+            <!-- Quiz Section -->
+            <section class="course-quiz">
+                <h2>Test Your Knowledge</h2>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <h4>Question 1: What does HTML stand for?</h4>
+                        <div class="quiz-options">
+                            <label>
+                                <input type="radio" name="q1" value="a"> A) Hyper Text Markup Language
+                            </label>
+                            <label>
+                                <input type="radio" name="q1" value="b"> B) High Technical Manual Language
+                            </label>
+                            <label>
+                                <input type="radio" name="q1" value="c"> C) Home Tool Markup Language
+                            </label>
+                            <label>
+                                <input type="radio" name="q1" value="d"> D) Hyperlinks and Text Markup Language
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 2: What does CSS control in a website?</h4>
+                        <div class="quiz-options">
+                            <label>
+                                <input type="radio" name="q2" value="a"> A) The structure and content
+                            </label>
+                            <label>
+                                <input type="radio" name="q2" value="b"> B) The database and server
+                            </label>
+                            <label>
+                                <input type="radio" name="q2" value="c"> C) The look and feel (colors, fonts, layout)
+                            </label>
+                            <label>
+                                <input type="radio" name="q2" value="d"> D) The browser permissions
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 3: Which tag is used for the largest heading in HTML?</h4>
+                        <div class="quiz-options">
+                            <label>
+                                <input type="radio" name="q3" value="a"> A) &lt;h6&gt;
+                            </label>
+                            <label>
+                                <input type="radio" name="q3" value="b"> B) &lt;heading&gt;
+                            </label>
+                            <label>
+                                <input type="radio" name="q3" value="c"> C) &lt;h1&gt;
+                            </label>
+                            <label>
+                                <input type="radio" name="q3" value="d"> D) &lt;title&gt;
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 4: What is responsive web design?</h4>
+                        <div class="quiz-options">
+                            <label>
+                                <input type="radio" name="q4" value="a"> A) Websites that respond to user clicks
+                            </label>
+                            <label>
+                                <input type="radio" name="q4" value="b"> B) Websites that look good on all screen sizes
+                            </label>
+                            <label>
+                                <input type="radio" name="q4" value="c"> C) Websites that require an expensive server
+                            </label>
+                            <label>
+                                <input type="radio" name="q4" value="d"> D) Websites with fast loading speeds
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Question 5: Which of these is a free web hosting platform?</h4>
+                        <div class="quiz-options">
+                            <label>
+                                <input type="radio" name="q5" value="a"> A) Netlify
+                            </label>
+                            <label>
+                                <input type="radio" name="q5" value="b"> B) Vercel
+                            </label>
+                            <label>
+                                <input type="radio" name="q5" value="c"> C) GitHub Pages
+                            </label>
+                            <label>
+                                <input type="radio" name="q5" value="d"> D) All of the above
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button class="submit-quiz-btn" onclick="submitQuiz('webdesign')">Submit Quiz</button>
+                        <button class="reset-quiz-btn" onclick="resetQuiz()">Clear Answers</button>
+                    </div>
+
+                    <div class="quiz-result" id="quizResult"></div>
+                </div>
+            </section>
+
+            <!-- Completion -->
+            <section class="course-completion">
+                <div class="completion-card">
+                    <h3>Mark Course as Completed</h3>
+                    <p>Once you've completed all lessons and passed the quiz, mark this course as completed to track your progress.</p>
+                    <button class="completion-btn" id="completionBtn" onclick="completeCourse('webdesign')">
+                        <i class="fas fa-check-circle"></i> Mark as Completed
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="course-sidebar">
+            <div class="sidebar-card">
+                <h3>Course Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="courseProgress" style="width: 0%"></div>
+                </div>
+                <p id="progressText">0% Complete</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Course Details</h3>
+                <ul class="course-details">
+                    <li><strong>Duration:</strong> 2-3 hours</li>
+                    <li><strong>Difficulty:</strong> Beginner</li>
+                    <li><strong>Lessons:</strong> 5</li>
+                    <li><strong>Certificate:</strong> Available</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Related Courses</h3>
+                <ul class="related-courses">
+                    <li><a href="canva.html">Canva Tutorials</a></li>
+                </ul>
+            </div>
+
+            <button class="certificate-btn" id="certificateBtn" onclick="generateCertificate('Website Design Tutorials')">
+                <i class="fas fa-award"></i> Generate Certificate
+            </button>
+        </aside>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Tech With Bee Mun. All rights reserved. | Creative Core</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCourse('webdesign');
+            updateCourseProgress();
+        });
+    </script>
+</body>
+</html>
